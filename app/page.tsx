@@ -114,7 +114,7 @@ export default function Home() {
 
           {/*-----------2.代码漏洞自愈 Agent 板块 -------------------------*/}
           <article id="agents" className={`${bentoCard} scroll-mt-24 lg:col-span-5 lg:row-span-1`}>
-            <AgentCard item={agentWorks[1]} featured />
+            <AgentCard item={agentWorks[1]} _featured />
           </article>
           {/* ----------- 3. Prompt 优化助手板块 ------------------ ---------*/}
           <article id="prompt-optimizer" className={`${bentoCard} scroll-mt-24 lg:col-span-5 lg:row-span-1`}>
@@ -259,7 +259,7 @@ export default function Home() {
           </section>
         </div>
       </main>
-//页脚
+{/* 页脚 */}
       <footer className="border-t border-[var(--border)] px-5 py-8 text-center text-xs text-[var(--muted)]">
   © {new Date().getFullYear()} · Built with Next.js & DeepSeek API · Design for AI Native
 </footer>
@@ -268,7 +268,7 @@ export default function Home() {
   );
 }
         //项目1 和 项目2 通用渲染组件
-function AgentCard({ item, featured }: { item: AgentWork; featured?: boolean }) {
+        function AgentCard({ item, _featured }: { item: AgentWork; _featured?: boolean }) {
   return (
     <>
       {/* 标题固定为白色，去掉三元判断 */}
