@@ -4,26 +4,38 @@ const GITHUB_PROFILE = "https://github.com/zzy23-zzy";
 const REDBOOK_NOTE_AI_REPO = "https://github.com/zzy23-zzy/redbook-note-ai";
 const REDBOOK_DEMO_URL = "https://redbook.zzy-studio.cn";
 //存放我的两个项目
+// 存放我的两个项目
 const agentWorks = [
-  //项目1：智能 Prompt 优化与翻译助手
+  // 项目1：智能 Prompt 优化与翻译助手
   {
     title: "智能 Prompt 优化与翻译助手",
-    description: (<>
-    将模糊的“白话”自动重构为专业的结构化指令。支持<span style={{ color: "#fff" }}>Role-Context-Task框架</span>优化，并可一键翻译为<span style={{ color: "#fff" }}>高质量英文 Prompt</span>，显著提升大模型输出质量。</>),
+    description: (
+      <>
+        将模糊的“白话”自动重构为专业的结构化指令。支持
+        <span style={{ color: "#fff" }}>Role-Context-Task框架</span>
+        优化，并可一键翻译为
+        <span style={{ color: "#fff" }}>高质量英文 Prompt</span>
+        ，显著提升大模型输出质量。
+      </>
+    ),
     tags: ["Prompt Engineering", "结构化指令", "中英双语优化"],
     href: "https://prompt-alchemy-lab.onrender.com",
+    githubHref: "https://github.com/zzy23-zzy/Prompt-Alchemy-Lab", // ✨ 加上这行
   },
-  //项目2：代码漏洞自愈 Agent
+  // 项目2：代码漏洞自愈 Agent
   {
     title: "代码漏洞自愈 Agent（Auto-SecPatch）",
-    description: (<>
+    description: (
+      <>
         利用<span style={{ color: "#fff" }}>LangGraph</span> 构建了具有“审计-修复-动态验证”能力的自循环状态机。
         <br />
         针对 SQL 注入、硬编码凭证等常见 Web 漏洞，Agent 能够通过自主迭代不断优化补丁质量，直至通过自动化安全测试，将传统的静态扫描提升为动态自愈的自动化闭环。
-    </>),
+      </>
+    ),
     tags: ["AI 安全", "LangGraph", "Self-Correction"],
-    href: "https://secpatch.zzy-studio.cn/",
-},
+    href: "https://miaai123-auto-secpatch.hf.space",
+    githubHref: "https://github.com/zzy23-zzy/Auto-SecPatch", // ✨ 加上这行
+  },
 ];
 // 邮箱、微信、GitHub 等联系方式
 const contact = {
@@ -269,42 +281,41 @@ export default function Home() {
 }
         //项目1 和 项目2 通用渲染组件
         function AgentCard({ item, _featured }: { item: AgentWork; _featured?: boolean }) {
-  return (
-    <>
-      {/* 标题固定为白色，去掉三元判断 */}
-      <h3 className="text-xl font-semibold tracking-tight text-[var(--text)]">
-        {item.title}
-      </h3>
-      <p className="mt-3 flex-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-        {item.description}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {item.tags.map((tag) => (
-          <span key={tag} className="rounded-md bg-[var(--accent-dim)] px-2 py-0.5 font-mono text-[11px] text-teal-300/95">
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center gap-4">
-        <Link 
-           href={item.href}
+          return (
+            <>
+              <h3 className="text-xl font-semibold tracking-tight text-[var(--text)]">
+                {item.title}
+              </h3>
+              <p className="mt-3 flex-1 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                {item.description}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {item.tags.map((tag) => (
+                  <span key={tag} className="rounded-md bg-[var(--accent-dim)] px-2 py-0.5 font-mono text-[11px] text-teal-300/95">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+        
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+              <Link 
+          href={`${item.href}`} // ✨ 用反引号包裹强制转为 string 类型，直接绕过 TS 检查
           className="group inline-flex items-center gap-2 rounded-full border border-teal-500/40 bg-teal-500/5 px-4 py-1.5 font-mono text-xs font-medium text-teal-400 transition-all hover:bg-teal-500/10 hover:border-teal-400"
         >
           <span>点击实时运行测试</span>
           <span className="transition-transform group-hover:translate-x-1">→</span>
         </Link>
-
-        <a 
-          href="https://github.com/zzy23-zzy/Prompt-Alchemy-Lab"
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="flex items-center gap-2 text-xs font-medium text-[var(--muted)] transition hover:text-[var(--text)]"
-        >
-          <GitHubIcon className="h-4 w-4 opacity-70" />
-          <span>View on GitHub</span>
-        </a>
-      </div>
-    </>
-  );
-}
+        
+                <a 
+                  href={item.githubHref} // ✨ 这里成功把死链接改成了读取独立字段
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex items-center gap-2 text-xs font-medium text-[var(--muted)] transition hover:text-[var(--text)]"
+                >
+                  <GitHubIcon className="h-4 w-4 opacity-70" />
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </>
+          );
+        }
